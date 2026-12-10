@@ -61,3 +61,12 @@ class Controller:
     """Implementare la parte di ricerca del cammino minimo"""
     # TODO
 
+
+    def handle_cammino(self, e):
+        percorso,tratte = self._model.cammino_minimo_2(self._view.txt_soglia.value)
+        self._view.lista_visualizzazione_3.controls.clear()
+        for p in range(len(percorso)-1):
+            self._view.lista_visualizzazione_3.controls.append(ft.Text(f"{percorso[p]} -> {percorso[p+1]} [peso: {tratte[p]:.2f}]"))
+        self._view.page.update()
+
+
